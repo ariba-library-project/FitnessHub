@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitnessHub - Gym Membership Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">FitnessHub</div>XZ
+        
+
+        <div class="nav-links">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#members">Members</a>
+            <a href="#membership">Membership</a>
+            <a href="#attendance">Attendance</a>
+            <a href="#payments">Payments</a>
+            <a href="#attendance-history">Attendance History</a>
+            <a href="#payment-history">Payment History</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="dashboard">
+
+        <div class="hero-content">
+
+            <h1>Welcome to FitnessHub</h1>
+
+            <p>
+                Manage gym memberships, track attendance,
+                and monitor member activities with ease.
+            </p>
+
+            <button onclick="showSection('members')">
+                Manage Members
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+
+        <h2>Dashboard</h2>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Members</h3>
+                <p id="totalMembers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active Memberships</h3>
+                <p id="activeMemberships">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Expired Memberships</h3>
+                <p id="expiredMemberships">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Today's Attendance</h3>
+                <p id="todayAttendance">0</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Members Section -->
+    <section id="members">
+
+        <h2>Member Management</h2>
+
+        <input
+            type="text"
+            id="searchMember"
+            placeholder="Search member..."
+            onkeyup="searchMembers()"
+        >
+
+        <div class="form-box">
+
+            <h3>Add New Member</h3>
+
+            <input
+                type="text"
+                id="memberName"
+                placeholder="Member Name"
+            >
+
+            <input
+                type="text"
+                id="memberPhone"
+                placeholder="Phone Number"
+            >
+
+            <input
+                type="email"
+                id="memberEmail"
+                placeholder="Email Address"
+            >
+
+            <button onclick="addMember()">
+                Add Member
+            </button>
+
+            <p id="memberMessage"></p>
+
+        </div>
+
+
+        <div class="member-grid" id="memberGrid">
+
+            <div class="member-card">
+
+                <h3>Rahul Sharma</h3>
+
+                <p>Phone: 9876543210</p>
+
+                <p>Email: rahul@gmail.com</p>
+
+                <p>
+                    Status:
+                    <span class="active">Active</span>
+                </p>
+
+            </div>
+
+
+            <div class="member-card">
+
+                <h3>Priya Patil</h3>
+
+                <p>Phone: 9876543211</p>
+
+                <p>Email: priya@gmail.com</p>
+
+                <p>
+                    Status:
+                    <span class="active">Active</span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Membership Plans -->
+    <section id="membership">
+
+        <h2>Membership Plans</h2>
+
+        <div class="plans-container">
+
+            <div class="plan-card">
+
+                <h3>Basic</h3>
+
+                <p>1 Month</p>
+
+                <h4>₹999</h4>
+
+                <button onclick="selectPlan('Basic')">
+                    Select Plan
+                </button>
+
+            </div>
+
+
+            <div class="plan-card">
+
+                <h3>Standard</h3>
+
+                <p>3 Months</p>
+
+                <h4>₹2499</h4>
+
+                <button onclick="selectPlan('Standard')">
+                    Select Plan
+                </button>
+
+            </div>
+
+
+            <div class="plan-card">
+
+                <h3>Premium</h3>
+
+                <p>6 Months</p>
+
+                <h4>₹4499</h4>
+
+                <button onclick="selectPlan('Premium')">
+                    Select Plan
+                </button>
+
+            </div>
+
+        </div>
+
+        <p id="planMessage"></p>
+
+    </section>
+
+
+    <!-- Attendance -->
+    <section id="attendance">
+
+        <h2>Attendance Management</h2>
+
+        <div class="form-box">
+
+            <input
+                type="text"
+                id="attendanceMember"
+                placeholder="Enter member name"
+            >
+
+            <button onclick="markAttendance()">
+                Mark Attendance
+            </button>
+
+            <p id="attendanceMessage"></p>
+
+        </div>
+
+    </section>
+
+<!-- Attendance History -->
+<section id="attendance-history">
+
+    <h2>Attendance History</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Member Name</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="attendanceTableBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+    <!-- Payment Management -->
+    <section id="payments">
+
+        <h2>Payment Management</h2>
+
+        <div class="form-box">
+
+            <input
+                type="text"
+                id="paymentMember"
+                placeholder="Member Name"
+            >
+
+            <input
+                type="number"
+                id="paymentAmount"
+                placeholder="Payment Amount"
+            >
+
+            <button onclick="addPayment()">
+                Add Payment
+            </button>
+
+            <p id="paymentMessage"></p>
+
+        </div>
+
+    </section>
+
+<!-- Payment History -->
+<section id="payment-history">
+
+    <h2>Payment History</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Member Name</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="paymentTableBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+    <!-- About -->
+    <section id="about">
+
+        <h2>About FitnessHub</h2>
+
+        <p>
+            FitnessHub is a web-based Gym Membership Management System
+            designed to simplify member management, membership tracking,
+            attendance and payment records.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 FitnessHub - Gym Membership Management System
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
